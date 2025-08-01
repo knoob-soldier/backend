@@ -3,12 +3,12 @@ let {app, getAuthors, getAuthorById, addAuthor} = require("../index");
 let http = require("http");
 const jestConfig = require("../jest.config");
 
-jest.mock("../index.js", () => {
+jest.mock("../index.js", () => ({
   ...jest.requireActual("../index.js"),
   getAuthors: jest.fn(),
   getAuthorById: jest.fn(),
   addAuthor: jest.fn()
-})
+}))
 
 let server;
 
